@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Store | Premium Laptops</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .navbar-brand i {
+            color: #f1c40f;
+            margin-right: 10px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #f1c40f !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 100px 0;
+            margin-top: 76px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            max-width: 500px;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            width: 100%;
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        .search-box button {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        /* Brand Cards */
+        .brand-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(42,82,152,0.3);
+        }
+
+        .brand-card i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #2a5298;
+        }
+
+        .brand-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .brand-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* Laptop Cards */
+        .laptop-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            height: 100%;
+            position: relative;
+        }
+
+        .laptop-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(42,82,152,0.3);
+        }
+
+        .badge-offer {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            z-index: 1;
+            font-size: 0.9rem;
+        }
+
+        .laptop-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .laptop-img img {
+            max-width: 100%;
+            max-height: 160px;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        .laptop-card:hover .laptop-img img {
+            transform: scale(1.05);
+        }
+
+        .laptop-info {
+            padding: 20px;
+        }
+
+        .laptop-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .laptop-specs {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .laptop-specs i {
+            color: #2a5298;
+            margin-right: 5px;
+        }
+
+        .laptop-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .laptop-price small {
+            font-size: 0.9rem;
+            color: #999;
+            font-weight: normal;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .rating {
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+
+        .rating span {
+            color: #666;
+            margin-left: 5px;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(42,82,152,0.4);
+        }
+
+        /* Features */
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(42,82,152,0.2);
+        }
+
+        .feature-box i {
+            font-size: 3rem;
+            color: #2a5298;
+            margin-bottom: 20px;
+        }
+
+        .feature-box h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* Compare Section */
+        .compare-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .compare-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            color: #333;
+        }
+
+        /* Category Cards */
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(42,82,152,0.3);
+        }
+
+        .category-card i {
+            font-size: 3rem;
+            color: #2a5298;
+            margin-bottom: 15px;
+        }
+
+        .category-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1e3c72;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer h5 {
+            color: #f1c40f;
+            margin-bottom: 20px;
+        }
+
+        .footer a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: 0.3s;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer a:hover {
+            color: #f1c40f;
+            padding-left: 5px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                background: transparent;
+            }
+            
+            .search-box input {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-laptop"></i> Laptop Store
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#brands">Brands</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#laptops">Laptops</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#categories">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#compare">Compare</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title">Find Your Perfect Laptop</h1>
+                <p class="hero-text">Discover the latest laptops from top brands. Compare specs, prices, and find the best deals for work, gaming, or study.</p>
+                <div class="search-box d-flex">
+                    <input type="text" class="form-control" placeholder="Search laptops...">
+                    <button class="btn">Search</button>
+                </div>
+                <div class="mt-4">
+                    <span class="badge bg-light text-dark me-2 p-2">MacBook Pro</span>
+                    <span class="badge bg-light text-dark me-2 p-2">Dell XPS</span>
+                    <span class="badge bg-light text-dark me-2 p-2">HP Pavilion</span>
+                    <span class="badge bg-light text-dark p-2">Lenovo Legion</span>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8%E2%81%A0%EF%BF%BD" alt="MacBook" class="img-fluid" style="max-height: 300px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Brands Section -->
+<section id="brands" class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Top Laptop Brands</h2>
+            <p>Choose from the world's leading laptop manufacturers</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-apple"></i>
+                    <h4>Apple</h4>
+                    <p>MacBook Air, Pro</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-laptop"></i>
+                    <h4>Dell</h4>
+                    <p>XPS, Inspiron</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-laptop"></i>
+                    <h4>HP</h4>
+                    <p>Pavilion, Envy</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-laptop"></i>
+                    <h4>Lenovo</h4>
+                    <p>ThinkPad, Legion</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-laptop"></i>
+                    <h4>ASUS</h4>
+                    <p>ZenBook, ROG</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-laptop"></i>
+                    <h4>Acer</h4>
+                    <p>Swift, Predator</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section id="categories" class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Shop by Category</h2>
+            <p>Find laptops based on your needs</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="category-card">
+                    <i class="bi bi-briefcase"></i>
+                    <h4>Business</h4>
+                    <p>ThinkPad, Latitude</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="category-card">
+                    <i class="bi bi-controller"></i>
+                    <h4>Gaming</h4>
+                    <p>ROG, Legion, Predator</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="category-card">
+                    <i class="bi bi-pencil"></i>
+                    <h4>Student</h4>
+                    <p>Chromebook, Pavilion</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="category-card">
+                    <i class="bi bi-camera-reels"></i>
+                    <h4>Creative</h4>
+                    <p>MacBook Pro, XPS</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Laptops Section -->
+<section id="laptops" class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Latest Laptops</h2>
+            <p>Check out the newest arrivals with powerful specs</p>
+        </div>
+        <div class="row">
+            <!-- MacBook Pro -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="laptop-card">
+                    <div class="badge-offer">New</div>
+                    <div class="laptop-img">
+                        <img src="https://www.apple.com/v/macbook-pro-14-and-16/b/images/overview/hero/hero_intro__e6hucns8n02a_large.jpg" alt="MacBook Pro">
+                    </div>
+                    <div class="laptop-info">
+                        <h5 class="laptop-title">Apple MacBook Pro</h5>
+                        <p class="laptop-specs"><i class="bi bi-cpu"></i> M3 Pro | 16GB | 512GB</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.9)</span>
+                        </div>
+                        <div class="laptop-price">$1,999 <small>$2,299</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dell XPS 15 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="laptop-card">
+                    <div class="badge-offer">-15%</div>
+                    <div class="laptop-img">
+                        <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/xps-notebooks/xps-15-9530/media-gallery/black/notebook-xps-15-9530-t-black-gallery-1.psd?fmt=png-alpha&pscan=auto&scl=1&wid=350&hei=350" alt="Dell XPS">
+                    </div>
+                    <div class="laptop-info">
+                        <h5 class="laptop-title">Dell XPS 15</h5>
+                        <p class="laptop-specs"><i class="bi bi-cpu"></i> Intel i9 | 32GB | 1TB</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.8)</span>
+                        </div>
+                        <div class="laptop-price">$2,199 <small>$2,599</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HP Pavilion -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="laptop-card">
+                    <div class="badge-offer">Best Seller</div>
+                    <div class="laptop-img">
+                        <img src="https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c08595939.png" alt="HP Pavilion">
+                    </div>
+                    <div class="laptop-info">
+                        <h5 class="laptop-title">HP Pavilion 15</h5>
+                        <p class="laptop-specs"><i class="bi bi-cpu"></i> Intel i7 | 16GB | 512GB</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <span>(4.5)</span>
+                        </div>
+                        <div class="laptop-price">$849 <small>$999</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lenovo Legion -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="laptop-card">
+                    <div class="badge-offer">Gaming</div>
+                    <div class="laptop-img">
+                        <img src="https://p3-ofp.static.pub/fes/cms/2023/01/10/71dhmjkmhp147c5r3n7m6rlw8h9145191997.png" alt="Lenovo Legion">
+                    </div>
+                    <div class="laptop-info">
+                        <h5 class="laptop-title">Lenovo Legion 5 Pro</h5>
+                        <p class="laptop-specs"><i class="bi bi-cpu"></i> AMD Ryzen 7 | 16GB | 1TB | RTX 4060</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.7)</span>
+                        </div>
+                        <div class="laptop-price">$1,499 <small>$1,699</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ASUS ROG Strix -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="laptop-card">
+                    <div class="badge-offer">Gaming</div>
+                    <div class="laptop-img">
+                        <img src="https://dlcdnwebimgs.asus.com/gain/4F3F3E5E-9B5C-4B3E-9F5C-3E5E9B5C4B3E/w717/h525" alt="ASUS ROG">
+                    </div>
+                    <div class="laptop-info">
+                        <h5 class="laptop-title">ASUS ROG Strix G16</h5>
+                        <p class="laptop-specs"><i class="bi bi-cpu"></i> Intel i9 | 32GB | RTX 4080</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.8)</span>
+                        </div>
+                        <div class="laptop-price">$2,599 <small>$2,899</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acer Swift -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="laptop-card">
+                    <div class="badge-offer">Lightweight</div>
+                    <div class="laptop-img">
+                        <img src="https://static.acer.com/up/Resource/Acer/Laptops/Swift_SFG14-72/Images/20240116/SFG14-72_modelmain.png" alt="Acer Swift">
+                    </div>
+                    <div class="laptop-info">
+                        <h5 class="laptop-title">Acer Swift Go 14</h5>
+                        <p class="laptop-specs"><i class="bi bi-cpu"></i> Intel i7 | 16GB | 512GB</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <span>(4.4)</span>
+                        </div>
+                        <div class="laptop-price">$799 <small>$899</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Microsoft Surface -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="laptop-card">
+                    <div class="badge-offer">2-in-1</div>
+                    <div class="laptop-img">
+                        <img src="https://img-prod-cms-rt-microsoft-com.akamaized.net/cms/api/am/imageFileData/RE4OXzo?ver=0c9d&q=90&m=6&h=705&w=1253&b=%23FFFFFFFF&f=jpg&o=f&p=140&aim=true" alt="Surface Laptop">
+                    </div>
+                    <div class="laptop-info">
+                        <h5 class="laptop-title">Microsoft Surface</h5>
+                        <p class="laptop-specs"><i class="bi bi-cpu"></i> Intel i7 | 16GB | 512GB</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.6)</span>
+                        </div>
+                        <div class="laptop-price">$1,599 <small>$1,799</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MSI Modern -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="laptop-card">
+                    <div class="badge-offer">Budget</div>
+                    <div class="laptop-img">
+                        <img src="https://storage-asset.msi.com/global/picture/image/feature/multimeda/NB/Modern15/Modern-15-Hero.png" alt="MSI Modern">
+                    </div>
+                    <div class="laptop-info">
+                        <h5 class="laptop-title">MSI Modern 15</h5>
+                        <p class="laptop-specs"><i class="bi bi-cpu"></i> Intel i5 | 8GB | 512GB</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            <span>(4.0)</span>
+                        </div>
+                        <div class="laptop-price">$549 <small>$599</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-truck"></i>
+                    <h4>Free Shipping</h4>
+                    <p>On orders above $99</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <h4>7 Days Return</h4>
+                    <p>Easy return policy</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-shield-check"></i>
+                    <h4>1 Year Warranty</h4>
+                    <p>Manufacturer warranty</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-credit-card"></i>
+                    <h4>Secure Payment</h4>
+                    <p>100% secure transactions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Compare Section -->
+<section id="compare" class="compare-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-4 fw-bold mb-4">Compare Laptops</h2>
+                <p class="lead mb-4">Confused between two laptops? Compare specs, prices, and features side by side.</p>
+                <div class="compare-box">
+                    <div class="row">
+                        <div class="col-5">
+                            <select class="form-select">
+                                <option>MacBook Pro</option>
+                                <option>Dell XPS 15</option>
+                                <option>HP Pavilion</option>
+                                <option>Lenovo Legion</option>
+                            </select>
+                        </div>
+                        <div class="col-2 text-center">
+                            <i class="bi bi-arrow-right fs-3"></i>
+                        </div>
+                        <div class="col-5">
+                            <select class="form-select">
+                                <option>Dell XPS 15</option>
+                                <option>MacBook Pro</option>
+                                <option>ASUS ROG</option>
+                                <option>Acer Swift</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-3 py-3">Compare Now</button>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/xps-notebooks/xps-15-9530/media-gallery/black/notebook-xps-15-9530-t-black-gallery-1.psd?fmt=png-alpha&pscan=auto&scl=1&wid=350&hei=350" alt="Compare" class="img-fluid" style="max-height: 250px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Have questions? We're here to help 24/7</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <form class="bg-white p-4 rounded-3 shadow">
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Enter your email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="text" class="form-control" placeholder="Enter your phone">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="4" placeholder="Write your message"></textarea>
+                    </div>
+                    <button class="btn btn-primary w-100 py-3">Send Message</button>
+                </form>
+            </div>
+            <div class="col-lg-6">
+                <div class="bg-white p-4 rounded-3 shadow h-100">
+                    <h4 class="mb-4">Get in Touch</h4>
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-geo-alt-fill fs-3 text-primary me-3"></i>
+                        <div>
+                            <h5>Address</h5>
+                            <p>123, Laptop Street, Tech City, USA</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-telephone-fill fs-3 text-primary me-3"></i>
+                        <div>
+                            <h5>Phone</h5>
+                            <p>+1 234 567 8900</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-envelope-fill fs-3 text-primary me-3"></i>
+                        <div>
+                            <h5>Email</h5>
+                            <p>support@laptopstore.com</p>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <i class="bi bi-clock-fill fs-3 text-primary me-3"></i>
+                        <div>
+                            <h5>Working Hours</h5>
+                            <p>Mon - Sat: 10:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h5>Laptop Store</h5>
+                <p>Your trusted source for premium laptops. Get the best deals with warranty and support.</p>
+                <div class="social-links">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4">
+                <h5>Quick Links</h5>
+                <a href="#home">Home</a>
+                <a href="#brands">Brands</a>
+                <a href="#laptops">Laptops</a>
+                <a href="#categories">Categories</a>
+                <a href="#compare">Compare</a>
+            </div>
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Popular Brands</h5>
+                <a href="#">Apple MacBook</a>
+                <a href="#">Dell</a>
+                <a href="#">HP</a>
+                <a href="#">Lenovo</a>
+                <a href="#">ASUS</a>
+            </div>
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe for latest offers</p>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Email">
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <hr class="bg-light">
+        <p class="text-center mb-0">&copy; 2024 Laptop Store. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Smooth Scroll -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
